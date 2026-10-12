@@ -1,235 +1,240 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8" />
-    <title>AttenzioneStar</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="keywords" content="AttenzioneStar,驣星,文件管理系統,電子簽核系統,辦公室系統">
-    <meta name="description" content="AttenzioneStar,驣星,文件管理系統,電子簽核系統,辦公室系統">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" />
-    <link rel="stylesheet" href="fontawesome/css/all.min.css" type="text/css" /> 
-    <link rel="stylesheet" href="css/slick.css" type="text/css" />   
-    <link rel="stylesheet" href="css/tooplate-simply-amazed.css" type="text/css" />
-<!--
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-FLOW 文件管理與簽核解決方案 | 驣星軟體</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; }
+        body { color: var(--text-main); background-color: #fff; line-height: 1.7; }
+        
+        /* Navbar */
+        header { background: #fff; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--accent-color); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
+        .btn-cta { background: var(--accent-color); color: #fff !important; padding: 0.6rem 1.5rem; border-radius: 6px; transition: background 0.3s; }
+        .btn-cta:hover { background: var(--accent-hover); }
 
-Tooplate 2123 Simply Amazed
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 6rem 2rem; text-align: center; }
+        .hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 1.5rem; line-height: 1.3; }
+        .hero h1 span { color: #38bdf8; }
+        .hero p { font-size: 1.25rem; max-width: 800px; margin: 0 auto 2.5rem; color: #94a3b8; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; }
+        .btn-primary { background: var(--accent-color); color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+        .btn-outline { border: 2px solid #fff; color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: background 0.3s; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
 
-https://www.tooplate.com/view/2123-simply-amazed
+        /* Container */
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-title { text-align: center; margin-bottom: 3.5rem; }
+        .section-title h2 { font-size: 2.25rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem; }
+        .section-title p { color: #64748b; font-size: 1.1rem; }
 
--->
+        /* Features Grid */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .feature-card { background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem 2rem; transition: transform 0.3s, box-shadow 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .feature-icon { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1.5rem; }
+        .feature-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-color); }
+        .feature-card p { color: #475569; font-size: 0.95rem; }
+
+        /* Cost Comparison Section */
+        .comparison { background: var(--light-bg); padding: 5rem 2rem; }
+        .comparison-box { background: #fff; border-radius: 16px; border: 1px solid var(--border-color); padding: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .highlight-card { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid var(--accent-color); padding: 2rem; border-radius: 12px; }
+        .highlight-card h3 { color: var(--accent-color); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .highlight-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+        .highlight-card li { display: flex; align-items: center; gap: 0.8rem; font-weight: 600; color: #1e3a8a; }
+        .highlight-card li i { color: #16a34a; }
+
+        /* Tech Highlights (AI, Security, ISO) */
+        .tech-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
+        .tech-box { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .tech-box h3 { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+        .tech-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #475569; }
+        .tech-box li::before { content: "✓ "; color: var(--accent-color); font-weight: bold; }
+
+        /* Contact Section */
+        .contact { background: var(--primary-color); color: #fff; text-align: center; padding: 5rem 2rem; }
+        .contact h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .contact p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 2.5rem; }
+        .contact-info { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .contact-item { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; color: #e2e8f0; }
+        .contact-item i { color: #38bdf8; font-size: 1.3rem; }
+
+        /* Footer */
+        footer { background: #090d16; color: #64748b; text-align: center; padding: 2rem; font-size: 0.9rem; border-top: 1px solid #1e293b; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
-
 <body>
-    <div id="outer">
-        <header class="header order-last" id="tm-header">
-            <nav class="navbar">
-                <div class="collapse navbar-collapse single-page-nav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#section-1"><span class="icn"><i class="fas fa-2x fa-air-freshener"></i></span>公司介紹</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#section-2"><span class="icn"><i class="fab fa-2x fa-battle-net"></i></span>主要業務</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#section-3"><span class="icn"><i class="far fa-2x fa-images"></i></span>產品簡介</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#section-4"><span class="icn"><i class="far fa-2x fa-comments"></i></span>聯絡我們</a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
-        
-        <button class="navbar-button collapsed" type="button">
-            <span class="menu_icon">
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </span>
-        </button>
-        
-        <main id="content-box" class="order-first">
-            <div class="banner-section section parallax-window" data-parallax="scroll" data-image-src="img/section-1-bg.jpg" id="section-1">
-                <div class="container">
-                    <div class="item">
-                        <div class="bg-blue-transparent simple"><p>AttenzioneStar</p><p>以人為本</p><p>新世代辦公室軟體開發商</p></div>
+
+    <!-- 導覽列 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-file-shield"></i> E-FLOW <span>文管與簽核</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">核心特色</a></li>
+                <li><a href="#advantages">為什麼選擇我們</a></li>
+                <li><a href="#tech">資安與 AI</a></li>
+                <li><a href="#contact" class="btn-cta">立即諮詢</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 頁首 Banner -->
+    <section class="hero">
+        <h1>新一代 <span>E-FLOW</span> 文件管理與簽核解決方案</h1>
+        <p>整合 ISO 文件管理、智慧表單簽核與事務機無紙化歸檔。不以人數計費、高性價比，賦能企業數位轉型。</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">免費體驗與諮詢</a>
+            <a href="#features" class="btn-outline">了解更多特色</a>
+        </div>
+    </section>
+
+    <!-- 價格與效益比較 -->
+    <section class="comparison">
+        <div class="container" style="padding: 0;">
+            <div class="section-title">
+                <h2>打破傳統授費痛點，為企業省下高達 80% 成本</h2>
+                <p>拒絕每人每年高昂授權費，人越多越划算！</p>
+            </div>
+            <div class="comparison-box">
+                <div class="comparison-grid">
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary-color);">傳統文管系統痛點</h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; color: #64748b;">
+                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 依使用者人數計費，公司規模擴大費用暴增</li>
+                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 每年需支付昂貴維護與訂閱費</li>
+                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 分散式資料庫，與現有 IT 系統整合困難</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-card">
+                        <h3><i class="fa-solid fa-star"></i> E-FLOW 核心優勢</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> 不以使用者計費，使用人數無上限</li>
+                            <li><i class="fa-solid fa-circle-check"></i> 買斷或彈性方案，10年總花費僅他牌 20%</li>
+                            <li><i class="fa-solid fa-circle-check"></i> 僅需 Windows、SQL 與 Office 即可快速部署</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        
-            <section class="work-section section" id="section-2">
-                <div class="container">
-                    <div class="row">
-                        <div class="item col-md-4">
-                            <div class="tm-work-item-inner">
-                                <div class="icn"><i class="fas fa-2x fa-icons"></i></div>
-                                <h3>電子簽核系統</h3>
-                                <p>以靈活多變的設計</p>
-								<p>滿足各種流程的需求</p>
-								<p>專利實體印章系統</p>
-								<p>無縫接軌有紙與無紙環境</p>
-                            </div>                        
-                        </div>
-                        <div class="item col-md-4 one">
-                            <div class="tm-work-item-inner">
-                                <div class="icn"><i class="fas fa-2x fa-tools"></i></div>
-                                <h3>文件管理系統</h3>
-                                <p>傳統辦公室需求</p>
-								<p>不可或缺的ISO文件</p>
-								<p>文字辨識與自動歸檔</p>
-								<p>文件也能靈活管理</p>
-                            </div>
-                        </div>
-                        <div class="item col-md-4 two">
-                            <div class="tm-work-item-inner">
-                                <div class="icn"><i class="fab fa-2x fa-phoenix-framework"></i></div>
-                                <h3>專利設計多工介面</h3>
-                                <p>頁籤式介面與模組化功能</p>
-								<p>輕鬆在各種操作中切換</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="title">
-                        <h2>Our Work</h2>
-                    </div>
-                </div>
-            </section>
+        </div>
+    </section>
 
-            <section class="gallery-section section parallax-window" data-parallax="scroll" data-image-src="img/section-3-bg.jpg" id="section-3">
-                <div class="container">
-                    <div class="title text-right">
-                        <h2>產品介紹</h2>
-                    </div>
-                    <div class="mx-auto gallery-slider">
-                        <figure class="effect-julia item">
-                            <img src="img/slide_page-0005.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0005.jpg">放大</a>
-                        </figure>
-                        <figure class="effect-julia item">
-                            <img src="img/slide_page-0009.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0009.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0013.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0013.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0015.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0015.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0016.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0016.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0017.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0017.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0018.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0018.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0023.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0023.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0024.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0024.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0025.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0025.jpg">放大</a>
-                        </figure>
-                        <figure class="effect-julia item">
-                            <img src="img/slide_page-0026.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0026.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0029.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0029.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0040.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0040.jpg">放大</a>
-                        </figure>
-						<figure class="effect-julia item">
-                            <img src="img/slide_page-0046.jpg" alt="Image">
-							<a target="_blank" href="img/slide_page-0046.jpg">放大</a>
-                        </figure>
-                    </div>
-                </div>
-            </section>
+    <!-- 產品核心特色 Grid -->
+    <section class="container" id="features">
+        <div class="section-title">
+            <h2>全方位功能模組，滿足企業所有作業需求</h2>
+            <p>將繁瑣的紙本與分散檔案，轉為高效、系統化的數位資產</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-folder-tree"></i></div>
+                <h3>ISO 文件管理</h3>
+                <p>支援 ISO 嚴謹或一般管理模式。提供完整文件版本控管、電子足跡追蹤、到期提醒與關聯文件連結，保護企業核心資產。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-signature"></i></div>
+                <h3>專利電子印章與智慧簽核</h3>
+                <p>獨家電子印章與便利貼標註設計。支援多階主管簽核、職級自動代入與代理人設定，讓決策與簽核流程順暢有效率。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-print"></i></div>
+                <h3>事務機完美整合（無紙化）</h3>
+                <p>實體文件透過事務機掃描，結合條碼 (Barcode)、QR Code 與 OCR 辨識自動歸檔，免去人工上傳的繁雜步驟。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>強大智慧檢索</h3>
+                <p>支援基本與進階搜尋，搭配獨家「文件預設欄位」與自訂編號，讓資料調閱一指搞定、精準無誤。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>軍規級資安防護</h3>
+                <p>具備 AES-256 實體文件加密、動態浮水印（防止手機翻拍外流）、閒置自動登出與完整異動稽核日誌，機密滴水不漏。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-server"></i></div>
+                <h3>IT 友善管理機制</h3>
+                <p>支援 AD 帳號登入、組織批次匯入、系統資料封存打包、硬碟空間不足時的檔案移轉功能，減輕 IT 維護負擔。</p>
+            </div>
+        </div>
+    </section>
 
-            <section class="contact-section section" id="section-4">
-                <div class="container">
-                    <div class="title">
-                        <h3>聯絡我們</h3>
-                    </div>
-                    <div class="row">
-                        <!--div class="col-lg-5 col-md-6 mb-4 contact-form">
-                            <div class="form tm-contact-item-inner">
-                                <form action="#" method="POST">
-                                    <div class="form-group">
-                                        <input name="name" type="text" class="form-control" placeholder="Name">
-                                    </div>
-                                    <div class="form-group">
-                                        <input name="email" type="text" class="form-control" placeholder="Email">
-                                    </div>
-                                    <div class="form-group">
-                                        <textarea name="message" class="textarea form-control" placeholder="Message"></textarea>
-                                    </div>
-                                    <div class="form-group text-right">
-                                        <input type="submit" class="btn btn-primary" value="Send it">
-                                    </div>
-                                </form>
-                            </div>
-                        </div-->
-                        <div class="col-lg-4 col-md-6 mb-4 contact-details">
-                            <div class="tm-contact-item-inner-2">
-                                <p>歡迎來信索取完整產品介紹</p>
-                                <ul class="font-weight-light">
-                                    <li>
-                                        <span class="icn"><i class="fas fa-mobile-alt"></i></span>
-                                        <span class="lbl">Tel:</span> <a href="#">+886-07-2227272</a>
-                                    </li>
-                                    <li>
-                                        <span class="icn"><i class="fas fa-at"></i></span>
-                                        <span class="lbl">Email:</span> <a href="#">service.eflow@gmail.com</a>
-                                    </li>
-                                </ul>
-                            </div>                        
-                        </div>
-						<!-- Map -->
-                        <!--div class="col-lg-3 col-md-12 map">
-                            <div class="map-outer tm-mb-40">
-                                <div class="gmap-canvas">
-                                    <iframe width="100%" height="400" id="gmap-canvas"
-                                        src="https://maps.google.com/maps?q=Av.+L%C3%BAcio+Costa,+Rio+de+Janeiro+-+RJ,+Brazil&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                                        frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
-                                </div>
-                            </div>
-                        </div-->
-                    </div>                
+    <!-- AI 與客製化亮點 -->
+    <section class="container" id="tech" style="padding-top: 0;">
+        <div class="tech-section">
+            <div class="tech-box">
+                <h3><i class="fa-solid fa-robot" style="color: var(--accent-color);"></i> 落地型 AI 智慧模組</h3>
+                <ul>
+                    <li>支援企業內部私有化部署</li>
+                    <li>完全不需對外連網，資料百分之百安全</li>
+                    <li>免除高昂的 Token 呼叫費用</li>
+                    <li>可依企業業務需求彈性客製化擴充</li>
+                </ul>
+            </div>
+            <div class="tech-box">
+                <h3><i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> 高度客製與售後支援</h3>
+                <ul>
+                    <li>配合企業現有習慣與編碼規則客製</li>
+                    <li>專人售後培訓、技術支援與系統更新</li>
+                    <li>專業團隊協助快速排除各種系統問題</li>
+                    <li>結合豐富導入經驗，協助無痛上線</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡與諮詢 -->
+    <section class="contact" id="contact">
+        <div class="container" style="padding: 0;">
+            <h2>立即體驗高效的數位文件管理</h2>
+            <p>歡迎與我們聯繫，由專人為您提供詳細的產品展示與報價規劃</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i> <span>0932-857768 (蘇先生)</span>
                 </div>
-                <footer class="footer container container-2">
-                    <div class="row"> 
-                        <p class="col-sm-7">Copyright 2021 Simply Amazed Co.</p>
-                        <p class="col-sm-5 text-right design">Design: <a rel="nofollow" href="https://www.tooplate.com" target="_parent">Tooplate</a></p>
-                    </div>
-                </footer>
-            </section>
-        </main>
-    </div>
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/jquery.singlePageNav.min.js"></script>
-    <script src="js/slick.js"></script>
-    <script src="js/parallax.min.js"></script>
-    <script src="js/templatemo-script.js"></script>
+                <div class="contact-item">
+                    <i class="fa-brands fa-line"></i> <span>LINE ID: phoenixsu56</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> <span>service.eflow@gmail.com</span>
+                </div>
+            </div>
+            <a href="mailto:service.eflow@gmail.com" class="btn-primary" style="background: #38bdf8; color: #0f172a;">發送電子郵件諮詢</a>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>&copy; 2026 驣星軟體股份有限公司 (Tengstar Software Co., Ltd.) All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
