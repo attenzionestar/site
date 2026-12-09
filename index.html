@@ -72,6 +72,24 @@
         .tech-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #475569; }
         .tech-box li::before { content: "✓ "; color: var(--accent-color); font-weight: bold; }
 
+        /* Free Trial Section */
+        .trial { background: var(--light-bg); padding: 5rem 2rem; scroll-margin-top: 4rem; }
+        .trial-box { max-width: 1000px; margin: 0 auto; background: #fff; border: 2px solid var(--accent-color); border-radius: 16px; padding: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .trial-head { text-align: center; margin-bottom: 2.5rem; }
+        .trial-badge { display: inline-block; background: #dbeafe; color: var(--accent-hover); font-weight: 700; font-size: 0.95rem; padding: 0.3rem 1rem; border-radius: 999px; margin-bottom: 1rem; }
+        .trial-head h2 { font-size: 2.25rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem; }
+        .trial-head p { color: #64748b; font-size: 1.1rem; max-width: 680px; margin: 0 auto; }
+        .trial-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; counter-reset: step; }
+        .trial-steps li { counter-increment: step; background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; }
+        .trial-steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-color); color: #fff; font-weight: 700; margin-bottom: 0.8rem; }
+        .trial-steps h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.4rem; }
+        .trial-steps p { color: #475569; font-size: 0.95rem; }
+        .trial-cta { text-align: center; }
+        .trial-cta .btn-primary { display: inline-block; }
+        .trial-cta small { display: block; margin-top: 1rem; color: #64748b; }
+        .trial-cta small.trial-privacy { margin-top: 0.4rem; font-size: 0.85rem; }
+        .nav-links a:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+
         /* Contact Section */
         .contact { background: var(--primary-color); color: #fff; text-align: center; padding: 5rem 2rem; }
         .contact h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
@@ -87,6 +105,8 @@
             .hero h1 { font-size: 2.2rem; }
             .comparison-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
+            .trial-box { padding: 2rem 1.25rem; }
+            .trial-head h2 { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -102,6 +122,7 @@
                 <li><a href="#features">核心特色</a></li>
                 <li><a href="#advantages">為什麼選擇我們</a></li>
                 <li><a href="#tech">資安與 AI</a></li>
+                <li><a href="#trial">免費試用</a></li>
                 <li><a href="#contact" class="btn-cta">立即諮詢</a></li>
             </ul>
         </div>
@@ -112,8 +133,9 @@
         <h1>新一代 <span>E-FLOW</span> 文件管理與簽核解決方案</h1>
         <p>整合 ISO 文件管理、智慧表單簽核與事務機無紙化歸檔。不以人數計費、高性價比，賦能企業數位轉型。</p>
         <div class="hero-buttons">
-            <a href="#contact" class="btn-primary">免費體驗與諮詢</a>
+            <a href="#trial" class="btn-primary">免費隨機版試用</a>
             <a href="#features" class="btn-outline">了解更多特色</a>
+            <a href="#contact" class="btn-outline">諮詢與報價</a>
         </div>
     </section>
 
@@ -211,6 +233,36 @@
         </div>
     </section>
 
+    <!-- 免費隨機版試用 -->
+    <section class="trial" id="trial">
+        <div class="trial-box">
+            <div class="trial-head">
+                <span class="trial-badge">免費</span>
+                <h2>免費隨機版試用</h2>
+                <p>先實際操作，再決定是否導入。不需付費，歡迎在自己的環境中體驗 E-FLOW 的文件管理與簽核流程。</p>
+            </div>
+            <ol class="trial-steps">
+                <li>
+                    <h3>提出申請</h3>
+                    <p>來信、LINE 或來電告知公司名稱與聯絡方式。</p>
+                </li>
+                <li>
+                    <h3>取得試用版</h3>
+                    <p>我們提供免費隨機版與安裝說明。</p>
+                </li>
+                <li>
+                    <h3>實際體驗</h3>
+                    <p>用自己的文件與流程試用，有問題由專人協助。</p>
+                </li>
+            </ol>
+            <div class="trial-cta">
+                <a class="btn-primary" href="mailto:service.eflow@gmail.com?subject=%E7%94%B3%E8%AB%8B%20E-FLOW%20%E5%85%8D%E8%B2%BB%E9%9A%A8%E6%A9%9F%E7%89%88%E8%A9%A6%E7%94%A8&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%EF%BC%9A%0A%E9%9C%80%E6%B1%82%E8%AA%AA%E6%98%8E%EF%BC%88%E5%8F%AF%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A">申請免費隨機版</a>
+                <small>也可以透過 LINE（phoenixsu56）或電話 (07)222-7272 申請</small>
+                <small class="trial-privacy">您提供的公司與聯絡資料，僅用於試用申請與產品相關聯繫，必要時會提供給經銷商，以便協助後續服務，不作其他用途。</small>
+            </div>
+        </div>
+    </section>
+
     <!-- 聯絡與諮詢 -->
     <section class="contact" id="contact">
         <div class="container" style="padding: 0;">
@@ -218,7 +270,7 @@
             <p>歡迎與我們聯繫，由專人為您提供詳細的產品展示與報價規劃</p>
             <div class="contact-info">
                 <div class="contact-item">
-                    <i class="fa-solid fa-phone"></i> <span>0932-857768 (蘇先生)</span>
+                    <i class="fa-solid fa-phone"></i> <span>(07)222-7272 (公司專線)</span>
                 </div>
                 <div class="contact-item">
                     <i class="fa-brands fa-line"></i> <span>LINE ID: phoenixsu56</span>
