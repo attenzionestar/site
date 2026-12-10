@@ -72,6 +72,23 @@
         .tech-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #475569; }
         .tech-box li::before { content: "✓ "; color: var(--accent-color); font-weight: bold; }
 
+        /* Download Section */
+        .download { padding-top: 0; scroll-margin-top: 4rem; }
+        .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .download-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border-color); border-top: 5px solid var(--accent-color); border-radius: 12px; padding: 2.25rem 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .download-card .tag { align-self: flex-start; background: #dbeafe; color: var(--accent-hover); font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
+        .download-card h3 { font-size: 1.35rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .download-card .for { color: #64748b; font-size: 0.95rem; margin-bottom: 1.2rem; }
+        .download-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: #475569; font-size: 0.95rem; margin-bottom: 1.8rem; }
+        .download-card li::before { content: "\2713  "; color: var(--accent-color); font-weight: bold; }
+        .download-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .download-foot span { color: #64748b; font-size: 0.85rem; }
+        .btn-download { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--accent-color); color: #fff; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.3s; }
+        .btn-download:hover { background: var(--accent-hover); }
+        .btn-download:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+        .download-note { text-align: center; margin-top: 2rem; color: #64748b; font-size: 0.95rem; }
+        .download-note a { color: var(--accent-color); font-weight: 600; }
+
         /* Free Trial Section */
         .trial { background: var(--light-bg); padding: 5rem 2rem; scroll-margin-top: 4rem; }
         .trial-box { max-width: 1000px; margin: 0 auto; background: #fff; border: 2px solid var(--accent-color); border-radius: 16px; padding: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
@@ -122,6 +139,7 @@
                 <li><a href="#features">核心特色</a></li>
                 <li><a href="#advantages">為什麼選擇我們</a></li>
                 <li><a href="#tech">資安與 AI</a></li>
+                <li><a href="#download">型錄下載</a></li>
                 <li><a href="#trial">免費試用</a></li>
                 <li><a href="#contact" class="btn-cta">立即諮詢</a></li>
             </ul>
@@ -231,6 +249,47 @@
                 </ul>
             </div>
         </div>
+    </section>
+
+    <!-- 產品型錄下載 -->
+    <section class="container download" id="download">
+        <div class="section-title">
+            <h2>下載產品介紹型錄</h2>
+            <p>兩份 PDF 型錄可直接下載，也歡迎轉寄給主管與 IT 團隊參考</p>
+        </div>
+        <div class="download-grid">
+            <article class="download-card">
+                <span class="tag">完整企業版</span>
+                <h3>E-FLOW 企業版產品介紹</h3>
+                <p class="for">適合需要 ISO 文管、電子簽核與系統整合的企業</p>
+                <ul>
+                    <li>文件版本控管、到期通知、全程操作軌跡</li>
+                    <li>專利電子印章、自動蓋章與代理人機制</li>
+                    <li>AES-256 加密、動態浮水印、AD 帳號整合</li>
+                    <li>200 人公司 10 年總費用比較</li>
+                </ul>
+                <div class="download-foot">
+                    <span>PDF｜約 1.5 MB｜32 頁</span>
+                    <a class="btn-download" href="downloads/eflow-enterprise-brochure.pdf" download="E-FLOW企業版產品介紹.pdf"><i class="fa-solid fa-download"></i> 下載企業版型錄</a>
+                </div>
+            </article>
+            <article class="download-card">
+                <span class="tag">事務機隨機版</span>
+                <h3>E-FLOW 隨機版產品介紹</h3>
+                <p class="for">適合想從「掃描歸檔」開始無紙化的企業</p>
+                <ul>
+                    <li>事務機面板直選目錄，一鍵掃描、上傳、歸檔</li>
+                    <li>PDF 全文搜尋，以統編、廠商、合約字號找檔</li>
+                    <li>加密連結分享，取代大檔 Email 附件</li>
+                    <li>可執行於 IIS 與 SQL Express 免費環境</li>
+                </ul>
+                <div class="download-foot">
+                    <span>PDF｜約 0.3 MB｜6 頁</span>
+                    <a class="btn-download" href="downloads/eflow-oem-brochure.pdf" download="E-FLOW隨機版產品介紹.pdf"><i class="fa-solid fa-download"></i> 下載隨機版型錄</a>
+                </div>
+            </article>
+        </div>
+        <p class="download-note">想先實際操作？<a href="#trial">申請免費隨機版試用</a></p>
     </section>
 
     <!-- 免費隨機版試用 -->
