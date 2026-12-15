@@ -3,348 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-FLOW 文件管理與簽核解決方案 | 驣星軟體</title>
-    <!-- Google Fonts & FontAwesome -->
+    <title>E-FLOW 文件管理系統 DMS 與電子簽核 BPM｜驣星軟體</title>
+    <meta name="description" content="E-FLOW 結合 DMS 文件管理與 BPM 電子簽核，支援 ISO 文管、事務機掃描歸檔，買斷制不限人數，提供免費隨機版試用。驣星軟體股份有限公司開發。">
+    <link rel="canonical" href="http://www.attenzionestar.com.tw/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2579cc">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.attenzionestar.com.tw/">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:site_name" content="E-FLOW｜驣星軟體股份有限公司">
+    <meta property="og:title" content="E-FLOW 文件管理系統 DMS 與電子簽核 BPM｜驣星軟體">
+    <meta property="og:description" content="E-FLOW 結合 DMS 文件管理與 BPM 電子簽核，支援 ISO 文管、事務機掃描歸檔，買斷制不限人數，提供免費隨機版試用。驣星軟體股份有限公司開發。">
+    <meta property="og:image" content="http://www.attenzionestar.com.tw/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="E-FLOW 文件管理與電子簽核解決方案｜驣星軟體股份有限公司">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="http://www.attenzionestar.com.tw/og-image.png">
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "驣星軟體股份有限公司", "alternateName": "AttenzioneStar Software Co., Ltd.", "email": "service.eflow@gmail.com", "telephone": "+886-7-222-7272", "address": {"@type": "PostalAddress", "addressLocality": "高雄市", "addressCountry": "TW"}, "url": "http://www.attenzionestar.com.tw/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "E-FLOW", "alternateName": "E-FLOW 文件管理與簽核系統", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "description": "E-FLOW 結合 DMS 文件管理與 BPM 電子簽核，支援 ISO 文管、事務機掃描歸檔，買斷制不限人數，提供免費隨機版試用。驣星軟體股份有限公司開發。", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "驣星軟體股份有限公司"}, "url": "http://www.attenzionestar.com.tw/", "image": "http://www.attenzionestar.com.tw/og-image.png"}]</script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary-color: #0f172a;
-            --accent-color: #2563eb;
-            --accent-hover: #1d4ed8;
-            --light-bg: #f8fafc;
-            --text-main: #334155;
-            --card-bg: #ffffff;
-            --border-color: #e2e8f0;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; }
-        body { color: var(--text-main); background-color: #fff; line-height: 1.7; }
-        
-        /* Navbar */
-        header { background: #fff; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
-        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; }
-        .logo span { color: var(--accent-color); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--accent-color); }
-        .btn-cta { background: var(--accent-color); color: #fff !important; padding: 0.6rem 1.5rem; border-radius: 6px; transition: background 0.3s; }
-        .btn-cta:hover { background: var(--accent-hover); }
+:root{--ink:#1c212b;--navy:#0f172a;--red:#2579cc;--red-dark:#1b5fa3;--gray-bg:#f1f4f8;--line:#d6dde7;--muted:#5b6472;--wrap:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:17px}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-        /* Hero Section */
-        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 6rem 2rem; text-align: center; }
-        .hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 1.5rem; line-height: 1.3; }
-        .hero h1 span { color: #38bdf8; }
-        .hero p { font-size: 1.25rem; max-width: 800px; margin: 0 auto 2.5rem; color: #94a3b8; }
-        .hero-buttons { display: flex; gap: 1rem; justify-content: center; }
-        .btn-primary { background: var(--accent-color); color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
-        .btn-outline { border: 2px solid #fff; color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: background 0.3s; }
-        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+.topbar{background:var(--navy);color:#fff;padding:16px 0;font-size:1rem}
+.topbar .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.topbar strong{font-size:1.5rem;font-weight:900;letter-spacing:.08em;line-height:1.3}
+.topbar span{color:#b6bfce;font-size:1rem}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:900;font-size:1.3rem;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo b{display:inline-block;background:var(--red);color:#fff;padding:0 8px;border-radius:3px;font-weight:900}
+.logo small{font-size:1.1rem;font-weight:700;color:var(--ink)}
+.logo .short{display:none}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav a{text-decoration:none;font-weight:500}
+.nav ul a:hover{color:var(--red)}
+.nav .ask{background:var(--red);color:#fff;padding:7px 18px;border-radius:3px}
+.nav .ask:hover{background:var(--red-dark);color:#fff}
 
-        /* Container */
-        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
-        .section-title { text-align: center; margin-bottom: 3.5rem; }
-        .section-title h2 { font-size: 2.25rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem; }
-        .section-title p { color: #64748b; font-size: 1.1rem; }
+.hero{background:var(--gray-bg);padding:88px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:2.7rem;line-height:1.35;font-weight:900;max-width:15em}
+.hero .maker{margin-top:18px;font-size:1.3rem;color:var(--ink);max-width:none}
+.hero .maker strong{color:var(--red-dark);font-weight:900}
+.hero p{margin-top:24px;font-size:1.15rem;color:var(--muted);max-width:34em}
+.hero-actions{margin-top:36px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 30px;border-radius:3px}
+.btn:hover{background:var(--red-dark)}
+.textlink{font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
+.textlink:hover{text-decoration-color:var(--red)}
+.seal{justify-self:center;width:230px;height:230px;border:7px solid var(--red);border-radius:6px;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg);position:relative;font-weight:900}
+.seal::before{content:"";position:absolute;inset:7px;border:2px solid var(--red);border-radius:2px}
+.seal span{font-size:5.2rem;line-height:1;letter-spacing:.05em}
+.seal small{font-size:.95rem;letter-spacing:.2em;margin-top:10px;font-weight:700}
 
-        /* Features Grid */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-        .feature-card { background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem 2rem; transition: transform 0.3s, box-shadow 0.3s; }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-        .feature-icon { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1.5rem; }
-        .feature-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-color); }
-        .feature-card p { color: #475569; font-size: 0.95rem; }
+section{scroll-margin-top:72px}
+.block{padding:88px 0}
+.block.gray{background:var(--gray-bg)}
+.sec-head{margin-bottom:48px;border-left:5px solid var(--red);padding-left:20px}
+.sec-head h2{font-size:1.9rem;font-weight:900;line-height:1.4}
+.sec-head p{color:var(--muted);margin-top:6px}
 
-        /* Cost Comparison Section */
-        .comparison { background: var(--light-bg); padding: 5rem 2rem; }
-        .comparison-box { background: #fff; border-radius: 16px; border: 1px solid var(--border-color); padding: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-        .highlight-card { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid var(--accent-color); padding: 2rem; border-radius: 12px; }
-        .highlight-card h3 { color: var(--accent-color); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
-        .highlight-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-        .highlight-card li { display: flex; align-items: center; gap: 0.8rem; font-weight: 600; color: #1e3a8a; }
-        .highlight-card li i { color: #16a34a; }
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid var(--line)}
+.cmp>div{padding:36px 40px}
+.cmp h3{font-size:1.2rem;font-weight:700;margin-bottom:18px}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.cmp .old{color:var(--muted);border-right:1px solid var(--line)}
+.cmp .old li::before{content:"\2013";margin-right:12px}
+.cmp .new{border-left:0;box-shadow:inset 5px 0 0 var(--red)}
+.cmp .new li{font-weight:700}
+.cmp .new li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:12px}
 
-        /* Tech Highlights (AI, Security, ISO) */
-        .tech-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
-        .tech-box { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .tech-box h3 { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
-        .tech-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #475569; }
-        .tech-box li::before { content: "✓ "; color: var(--accent-color); font-weight: bold; }
+.feat{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.feat article{border-top:1px solid var(--line);padding:26px 0 34px}
+.feat h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:1rem}
 
-        /* Download Section */
-        .download { padding-top: 0; scroll-margin-top: 4rem; }
-        .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-        .download-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border-color); border-top: 5px solid var(--accent-color); border-radius: 12px; padding: 2.25rem 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .download-card .tag { align-self: flex-start; background: #dbeafe; color: var(--accent-hover); font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
-        .download-card h3 { font-size: 1.35rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
-        .download-card .for { color: #64748b; font-size: 0.95rem; margin-bottom: 1.2rem; }
-        .download-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: #475569; font-size: 0.95rem; margin-bottom: 1.8rem; }
-        .download-card li::before { content: "\2713  "; color: var(--accent-color); font-weight: bold; }
-        .download-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-        .download-foot span { color: #64748b; font-size: 0.85rem; }
-        .btn-download { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--accent-color); color: #fff; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.3s; }
-        .btn-download:hover { background: var(--accent-hover); }
-        .btn-download:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
-        .download-note { text-align: center; margin-top: 2rem; color: #64748b; font-size: 0.95rem; }
-        .download-note a { color: var(--accent-color); font-weight: 600; }
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.tech h3{font-size:1.25rem;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.tech ul,.dl ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tech li::before,.dl li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:12px;vertical-align:middle}
 
-        /* Free Trial Section */
-        .trial { background: var(--light-bg); padding: 5rem 2rem; scroll-margin-top: 4rem; }
-        .trial-box { max-width: 1000px; margin: 0 auto; background: #fff; border: 2px solid var(--accent-color); border-radius: 16px; padding: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .trial-head { text-align: center; margin-bottom: 2.5rem; }
-        .trial-badge { display: inline-block; background: #dbeafe; color: var(--accent-hover); font-weight: 700; font-size: 0.95rem; padding: 0.3rem 1rem; border-radius: 999px; margin-bottom: 1rem; }
-        .trial-head h2 { font-size: 2.25rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem; }
-        .trial-head p { color: #64748b; font-size: 1.1rem; max-width: 680px; margin: 0 auto; }
-        .trial-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; counter-reset: step; }
-        .trial-steps li { counter-increment: step; background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; }
-        .trial-steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-color); color: #fff; font-weight: 700; margin-bottom: 0.8rem; }
-        .trial-steps h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.4rem; }
-        .trial-steps p { color: #475569; font-size: 0.95rem; }
-        .trial-cta { text-align: center; }
-        .trial-cta .btn-primary { display: inline-block; }
-        .trial-cta small { display: block; margin-top: 1rem; color: #64748b; }
-        .trial-cta small.trial-privacy { margin-top: 0.4rem; font-size: 0.85rem; }
-        .nav-links a:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.dl{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:32px 34px}
+.dl .kind{color:var(--red);font-weight:700;font-size:.95rem}
+.dl h3{font-size:1.3rem;font-weight:700;margin:4px 0 4px}
+.dl .for{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.dl ul{font-size:.97rem;margin-bottom:28px}
+.dl-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dl-foot span{color:var(--muted);font-size:.88rem}
+.dl-note{margin-top:28px;color:var(--muted)}
+.dl-note a{color:var(--red);font-weight:700}
 
-        /* Contact Section */
-        .contact { background: var(--primary-color); color: #fff; text-align: center; padding: 5rem 2rem; }
-        .contact h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
-        .contact p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 2.5rem; }
-        .contact-info { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
-        .contact-item { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; color: #e2e8f0; }
-        .contact-item i { color: #38bdf8; font-size: 1.3rem; }
+.trial-box{background:#fff;border:1px solid var(--line);box-shadow:inset 6px 0 0 var(--red);padding:44px 48px 44px 54px}
+.trial-box h2{font-size:1.9rem;font-weight:900;line-height:1.4}
+.trial-box>p{color:var(--muted);margin-top:8px;max-width:38em}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:36px 0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font-size:2rem;font-weight:900;color:var(--red);line-height:1.2}
+.steps h3{font-size:1.1rem;font-weight:700;margin:4px 0}
+.steps p{color:var(--muted);font-size:.97rem}
+.trial-cta small{display:block;margin-top:14px;color:var(--muted)}
+.trial-cta small.trial-privacy{margin-top:4px;font-size:.85rem}
 
-        /* Footer */
-        footer { background: #090d16; color: #64748b; text-align: center; padding: 2rem; font-size: 0.9rem; border-top: 1px solid #1e293b; }
+.contact{background:var(--navy);color:#fff;padding:80px 0}
+.contact h2{font-size:2rem;font-weight:900;line-height:1.4}
+.contact p{color:#b6bfce;margin-top:8px}
+.contact dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 56px;margin:36px 0}
+.contact dt{color:#9aa5b8;font-size:.9rem}
+.contact dd{font-size:1.15rem;font-weight:500}
+.contact dl div:first-child dd{font-weight:900;font-size:1.3rem}
+.contact .btn{background:#fff;color:var(--navy)}
+.contact .btn:hover{background:#e6e9ef}
+footer{background:#0a0f1d;color:#8792a6;padding:22px 0;font-size:.88rem}
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .comparison-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .trial-box { padding: 2rem 1.25rem; }
-            .trial-head h2 { font-size: 1.8rem; }
-        }
-    </style>
+@media(max-width:820px){
+ body{font-size:16px}
+ .nav ul li:not(:last-child){display:none}
+ .topbar span{display:none}
+ .topbar strong{font-size:1.2rem}
+ .logo .full{display:none}
+ .logo .short{display:inline}
+ .logo small{font-size:1rem}
+ .hero{padding:56px 0 64px}
+ .hero-grid,.cmp,.feat,.tech,.dl-grid,.steps{grid-template-columns:1fr}
+ .hero h1{font-size:1.65rem}
+ .seal{width:160px;height:160px;order:-1;justify-self:start;border-width:5px}
+ .seal span{font-size:3.4rem}
+ .seal small{font-size:.75rem}
+ .block{padding:60px 0}
+ .cmp .old{border-right:0;border-bottom:1px solid var(--line)}
+ .cmp>div{padding:26px 24px}
+ .trial-box{padding:30px 24px 30px 30px}
+ .contact dl{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
+<div class="topbar"><div class="wrap"><strong>驣星軟體股份有限公司</strong><span>AttenzioneStar Software Co., Ltd.</span></div></div>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#top"><b>E-FLOW</b><small><span class="full">驣星軟體股份有限公司</span><span class="short">驣星軟體</span></small></a>
+<ul>
+<li><a href="#features">核心特色</a></li>
+<li><a href="#tech">資安與 AI</a></li>
+<li><a href="#download">型錄下載</a></li>
+<li><a href="#trial">免費試用</a></li>
+<li><a href="#contact" class="ask">立即諮詢</a></li>
+</ul>
+</div>
+</header>
 
-    <!-- 導覽列 -->
-    <header>
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fa-solid fa-file-shield"></i> E-FLOW <span>文管與簽核</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#features">核心特色</a></li>
-                <li><a href="#tech">資安與 AI</a></li>
-                <li><a href="#download">型錄下載</a></li>
-                <li><a href="#trial">免費試用</a></li>
-                <li><a href="#contact" class="btn-cta">立即諮詢</a></li>
-            </ul>
-        </div>
-    </header>
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div>
+<h1>新一代 E-FLOW<br>文件管理與簽核解決方案</h1>
+<p>整合 ISO 文件管理（DMS）、智慧表單簽核與流程管理（BPM），以及事務機無紙化歸檔。不以人數計費、高性價比，賦能企業數位轉型。</p>
+<div class="hero-actions">
+<a href="#trial" class="btn">免費隨機版試用</a>
+<a href="#features" class="textlink">了解更多特色</a>
+<a href="#contact" class="textlink">諮詢與報價</a>
+</div>
+</div>
+<div class="seal" aria-hidden="true"><span>核准</span><small>E-FLOW</small></div>
+</div>
+</section>
 
-    <!-- 頁首 Banner -->
-    <section class="hero">
-        <h1>新一代 <span>E-FLOW</span> 文件管理與簽核解決方案</h1>
-        <p>整合 ISO 文件管理、智慧表單簽核與事務機無紙化歸檔。不以人數計費、高性價比，賦能企業數位轉型。</p>
-        <div class="hero-buttons">
-            <a href="#trial" class="btn-primary">免費隨機版試用</a>
-            <a href="#features" class="btn-outline">了解更多特色</a>
-            <a href="#contact" class="btn-outline">諮詢與報價</a>
-        </div>
-    </section>
+<section class="block gray">
+<div class="wrap">
+<div class="sec-head">
+<h2>打破傳統授費痛點，為企業省下高達 80% 成本</h2>
+<p>拒絕每人每年高昂授權費，人越多越划算！</p>
+</div>
+<div class="cmp">
+<div class="old">
+<h3>傳統文管系統痛點</h3>
+<ul>
+<li>依使用者人數計費，公司規模擴大費用暴增</li>
+<li>每年需支付昂貴維護與訂閱費</li>
+<li>分散式資料庫，與現有 IT 系統整合困難</li>
+</ul>
+</div>
+<div class="new">
+<h3>E-FLOW 核心優勢</h3>
+<ul>
+<li>不以使用者計費，使用人數無上限</li>
+<li>買斷或彈性方案，10年總花費僅他牌 20%</li>
+<li>僅需 Windows、SQL 與 Office 即可快速部署</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- 價格與效益比較 -->
-    <section class="comparison">
-        <div class="container" style="padding: 0;">
-            <div class="section-title">
-                <h2>打破傳統授費痛點，為企業省下高達 80% 成本</h2>
-                <p>拒絕每人每年高昂授權費，人越多越划算！</p>
-            </div>
-            <div class="comparison-box">
-                <div class="comparison-grid">
-                    <div>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary-color);">傳統文管系統痛點</h3>
-                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; color: #64748b;">
-                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 依使用者人數計費，公司規模擴大費用暴增</li>
-                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 每年需支付昂貴維護與訂閱費</li>
-                            <li><i class="fa-solid fa-xmark" style="color: #ef4444;"></i> 分散式資料庫，與現有 IT 系統整合困難</li>
-                        </ul>
-                    </div>
-                    <div class="highlight-card">
-                        <h3><i class="fa-solid fa-star"></i> E-FLOW 核心優勢</h3>
-                        <ul>
-                            <li><i class="fa-solid fa-circle-check"></i> 不以使用者計費，使用人數無上限</li>
-                            <li><i class="fa-solid fa-circle-check"></i> 買斷或彈性方案，10年總花費僅他牌 20%</li>
-                            <li><i class="fa-solid fa-circle-check"></i> 僅需 Windows、SQL 與 Office 即可快速部署</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="block" id="features">
+<div class="wrap">
+<div class="sec-head">
+<h2>全方位功能模組，滿足企業所有作業需求</h2>
+<p>將繁瑣的紙本與分散檔案，轉為高效、系統化的數位資產</p>
+</div>
+<div class="feat">
+<article><h3>ISO 文件管理（DMS）</h3><p>支援 ISO 嚴謹或一般管理模式。提供完整文件版本控管、電子足跡追蹤、到期提醒與關聯文件連結，保護企業核心資產。</p></article>
+<article><h3>專利電子印章與智慧簽核（BPM）</h3><p>獨家電子印章與便利貼標註設計。支援多階主管簽核、職級自動代入與代理人設定，讓決策與簽核流程順暢有效率。</p></article>
+<article><h3>事務機完美整合（無紙化）</h3><p>實體文件透過事務機掃描，結合條碼 (Barcode)、QR Code 與 OCR 辨識自動歸檔，免去人工上傳的繁雜步驟。</p></article>
+<article><h3>強大智慧檢索</h3><p>支援基本與進階搜尋，搭配獨家「文件預設欄位」與自訂編號，讓資料調閱一指搞定、精準無誤。</p></article>
+<article><h3>軍規級資安防護</h3><p>具備 AES-256 實體文件加密、動態浮水印（防止手機翻拍外流）、閒置自動登出與完整異動稽核日誌，機密滴水不漏。</p></article>
+<article><h3>IT 友善管理機制</h3><p>支援 AD 帳號登入、組織批次匯入、系統資料封存打包、硬碟空間不足時的檔案移轉功能，減輕 IT 維護負擔。</p></article>
+</div>
+</div>
+</section>
 
-    <!-- 產品核心特色 Grid -->
-    <section class="container" id="features">
-        <div class="section-title">
-            <h2>全方位功能模組，滿足企業所有作業需求</h2>
-            <p>將繁瑣的紙本與分散檔案，轉為高效、系統化的數位資產</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-folder-tree"></i></div>
-                <h3>ISO 文件管理</h3>
-                <p>支援 ISO 嚴謹或一般管理模式。提供完整文件版本控管、電子足跡追蹤、到期提醒與關聯文件連結，保護企業核心資產。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-signature"></i></div>
-                <h3>專利電子印章與智慧簽核</h3>
-                <p>獨家電子印章與便利貼標註設計。支援多階主管簽核、職級自動代入與代理人設定，讓決策與簽核流程順暢有效率。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-print"></i></div>
-                <h3>事務機完美整合（無紙化）</h3>
-                <p>實體文件透過事務機掃描，結合條碼 (Barcode)、QR Code 與 OCR 辨識自動歸檔，免去人工上傳的繁雜步驟。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                <h3>強大智慧檢索</h3>
-                <p>支援基本與進階搜尋，搭配獨家「文件預設欄位」與自訂編號，讓資料調閱一指搞定、精準無誤。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>軍規級資安防護</h3>
-                <p>具備 AES-256 實體文件加密、動態浮水印（防止手機翻拍外流）、閒置自動登出與完整異動稽核日誌，機密滴水不漏。</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-server"></i></div>
-                <h3>IT 友善管理機制</h3>
-                <p>支援 AD 帳號登入、組織批次匯入、系統資料封存打包、硬碟空間不足時的檔案移轉功能，減輕 IT 維護負擔。</p>
-            </div>
-        </div>
-    </section>
+<section class="block gray" id="tech">
+<div class="wrap tech">
+<div>
+<h3>落地型 AI 智慧模組</h3>
+<ul>
+<li>支援企業內部私有化部署</li>
+<li>完全不需對外連網，資料百分之百安全</li>
+<li>免除高昂的 Token 呼叫費用</li>
+<li>可依企業業務需求彈性客製化擴充</li>
+</ul>
+</div>
+<div>
+<h3>高度客製與售後支援</h3>
+<ul>
+<li>配合企業現有習慣與編碼規則客製</li>
+<li>專人售後培訓、技術支援與系統更新</li>
+<li>專業團隊協助快速排除各種系統問題</li>
+<li>結合豐富導入經驗，協助無痛上線</li>
+</ul>
+</div>
+</div>
+</section>
 
-    <!-- AI 與客製化亮點 -->
-    <section class="container" id="tech" style="padding-top: 0;">
-        <div class="tech-section">
-            <div class="tech-box">
-                <h3><i class="fa-solid fa-robot" style="color: var(--accent-color);"></i> 落地型 AI 智慧模組</h3>
-                <ul>
-                    <li>支援企業內部私有化部署</li>
-                    <li>完全不需對外連網，資料百分之百安全</li>
-                    <li>免除高昂的 Token 呼叫費用</li>
-                    <li>可依企業業務需求彈性客製化擴充</li>
-                </ul>
-            </div>
-            <div class="tech-box">
-                <h3><i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> 高度客製與售後支援</h3>
-                <ul>
-                    <li>配合企業現有習慣與編碼規則客製</li>
-                    <li>專人售後培訓、技術支援與系統更新</li>
-                    <li>專業團隊協助快速排除各種系統問題</li>
-                    <li>結合豐富導入經驗，協助無痛上線</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<section class="block" id="download">
+<div class="wrap">
+<div class="sec-head">
+<h2>下載產品介紹型錄</h2>
+<p>兩份 PDF 型錄可直接下載，也歡迎轉寄給主管與 IT 團隊參考</p>
+</div>
+<div class="dl-grid">
+<article class="dl">
+<span class="kind">完整企業版</span>
+<h3>E-FLOW 企業版產品介紹</h3>
+<p class="for">適合需要 ISO 文管、電子簽核與系統整合的企業</p>
+<ul>
+<li>文件版本控管、到期通知、全程操作軌跡</li>
+<li>專利電子印章、自動蓋章與代理人機制</li>
+<li>AES-256 加密、動態浮水印、AD 帳號整合</li>
+<li>200 人公司 10 年總費用比較</li>
+</ul>
+<div class="dl-foot">
+<span>PDF｜約 1.5 MB｜32 頁</span>
+<a class="btn" href="downloads/eflow-enterprise-brochure.pdf" download="E-FLOW企業版產品介紹.pdf">下載企業版型錄</a>
+</div>
+</article>
+<article class="dl">
+<span class="kind">事務機隨機版</span>
+<h3>E-FLOW 隨機版產品介紹</h3>
+<p class="for">適合想從「掃描歸檔」開始無紙化的企業</p>
+<ul>
+<li>事務機面板直選目錄，一鍵掃描、上傳、歸檔</li>
+<li>PDF 全文搜尋，以統編、廠商、合約字號找檔</li>
+<li>加密連結分享，取代大檔 Email 附件</li>
+<li>可執行於 IIS 與 SQL Express 免費環境</li>
+</ul>
+<div class="dl-foot">
+<span>PDF｜約 1.2 MB｜7 頁</span>
+<a class="btn" href="downloads/eflow-oem-brochure.pdf" download="E-FLOW隨機版產品介紹.pdf">下載隨機版型錄</a>
+</div>
+</article>
+</div>
+<p class="dl-note">想先實際操作？<a href="#trial">申請免費隨機版試用</a></p>
+</div>
+</section>
 
-    <!-- 產品型錄下載 -->
-    <section class="container download" id="download">
-        <div class="section-title">
-            <h2>下載產品介紹型錄</h2>
-            <p>兩份 PDF 型錄可直接下載，也歡迎轉寄給主管與 IT 團隊參考</p>
-        </div>
-        <div class="download-grid">
-            <article class="download-card">
-                <span class="tag">完整企業版</span>
-                <h3>E-FLOW 企業版產品介紹</h3>
-                <p class="for">適合需要 ISO 文管、電子簽核與系統整合的企業</p>
-                <ul>
-                    <li>文件版本控管、到期通知、全程操作軌跡</li>
-                    <li>專利電子印章、自動蓋章與代理人機制</li>
-                    <li>AES-256 加密、動態浮水印、AD 帳號整合</li>
-                    <li>200 人公司 10 年總費用比較</li>
-                </ul>
-                <div class="download-foot">
-                    <span>PDF｜約 1.5 MB｜32 頁</span>
-                    <a class="btn-download" href="downloads/eflow-enterprise-brochure.pdf" download="E-FLOW企業版產品介紹.pdf"><i class="fa-solid fa-download"></i> 下載企業版型錄</a>
-                </div>
-            </article>
-            <article class="download-card">
-                <span class="tag">事務機隨機版</span>
-                <h3>E-FLOW 隨機版產品介紹</h3>
-                <p class="for">適合想從「掃描歸檔」開始無紙化的企業</p>
-                <ul>
-                    <li>事務機面板直選目錄，一鍵掃描、上傳、歸檔</li>
-                    <li>PDF 全文搜尋，以統編、廠商、合約字號找檔</li>
-                    <li>加密連結分享，取代大檔 Email 附件</li>
-                    <li>可執行於 IIS 與 SQL Express 免費環境</li>
-                </ul>
-                <div class="download-foot">
-                    <span>PDF｜約 0.3 MB｜6 頁</span>
-                    <a class="btn-download" href="downloads/eflow-oem-brochure.pdf" download="E-FLOW隨機版產品介紹.pdf"><i class="fa-solid fa-download"></i> 下載隨機版型錄</a>
-                </div>
-            </article>
-        </div>
-        <p class="download-note">想先實際操作？<a href="#trial">申請免費隨機版試用</a></p>
-    </section>
+<section class="block gray" id="trial">
+<div class="wrap">
+<div class="trial-box">
+<h2>免費隨機版試用</h2>
+<p>先實際操作，再決定是否導入。不需付費，歡迎在自己的環境中體驗 E-FLOW 的文件管理與簽核流程。</p>
+<ol class="steps">
+<li><h3>提出申請</h3><p>來信、LINE 或來電告知公司名稱與聯絡方式。</p></li>
+<li><h3>取得試用版</h3><p>我們提供免費隨機版與安裝說明。</p></li>
+<li><h3>實際體驗</h3><p>用自己的文件與流程試用，有問題由專人協助。</p></li>
+</ol>
+<div class="trial-cta">
+<a class="btn" href="mailto:service.eflow@gmail.com?subject=%E7%94%B3%E8%AB%8B%20E-FLOW%20%E5%85%8D%E8%B2%BB%E9%9A%A8%E6%A9%9F%E7%89%88%E8%A9%A6%E7%94%A8&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%EF%BC%9A%0A%E9%9C%80%E6%B1%82%E8%AA%AA%E6%98%8E%EF%BC%88%E5%8F%AF%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A">申請免費隨機版</a>
+<small>也可以透過 LINE（phoenixsu56）或電話 (07)222-7272 申請</small>
+<small class="trial-privacy">您提供的公司與聯絡資料，僅用於試用申請與產品相關聯繫，必要時會提供給經銷商，以便協助後續服務，不作其他用途。</small>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- 免費隨機版試用 -->
-    <section class="trial" id="trial">
-        <div class="trial-box">
-            <div class="trial-head">
-                <span class="trial-badge">免費</span>
-                <h2>免費隨機版試用</h2>
-                <p>先實際操作，再決定是否導入。不需付費，歡迎在自己的環境中體驗 E-FLOW 的文件管理與簽核流程。</p>
-            </div>
-            <ol class="trial-steps">
-                <li>
-                    <h3>提出申請</h3>
-                    <p>來信、LINE 或來電告知公司名稱與聯絡方式。</p>
-                </li>
-                <li>
-                    <h3>取得試用版</h3>
-                    <p>我們提供免費隨機版與安裝說明。</p>
-                </li>
-                <li>
-                    <h3>實際體驗</h3>
-                    <p>用自己的文件與流程試用，有問題由專人協助。</p>
-                </li>
-            </ol>
-            <div class="trial-cta">
-                <a class="btn-primary" href="mailto:service.eflow@gmail.com?subject=%E7%94%B3%E8%AB%8B%20E-FLOW%20%E5%85%8D%E8%B2%BB%E9%9A%A8%E6%A9%9F%E7%89%88%E8%A9%A6%E7%94%A8&amp;body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%EF%BC%9A%0A%E9%9C%80%E6%B1%82%E8%AA%AA%E6%98%8E%EF%BC%88%E5%8F%AF%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A">申請免費隨機版</a>
-                <small>也可以透過 LINE（phoenixsu56）或電話 (07)222-7272 申請</small>
-                <small class="trial-privacy">您提供的公司與聯絡資料，僅用於試用申請與產品相關聯繫，必要時會提供給經銷商，以便協助後續服務，不作其他用途。</small>
-            </div>
-        </div>
-    </section>
+<section class="contact" id="contact">
+<div class="wrap">
+<h2>立即體驗高效的數位文件管理</h2>
+<p>歡迎與我們聯繫，由專人為您提供詳細的產品展示與報價規劃</p>
+<dl>
+<div><dt>公司名稱</dt><dd>驣星軟體股份有限公司</dd></div>
+<div><dt>公司專線</dt><dd>(07)222-7272</dd></div>
+<div><dt>LINE ID</dt><dd>phoenixsu56</dd></div>
+<div><dt>電子郵件</dt><dd>service.eflow@gmail.com</dd></div>
+</dl>
+<a href="mailto:service.eflow@gmail.com" class="btn">發送電子郵件諮詢</a>
+</div>
+</section>
 
-    <!-- 聯絡與諮詢 -->
-    <section class="contact" id="contact">
-        <div class="container" style="padding: 0;">
-            <h2>立即體驗高效的數位文件管理</h2>
-            <p>歡迎與我們聯繫，由專人為您提供詳細的產品展示與報價規劃</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fa-solid fa-phone"></i> <span>(07)222-7272 (公司專線)</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fa-brands fa-line"></i> <span>LINE ID: phoenixsu56</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fa-solid fa-envelope"></i> <span>service.eflow@gmail.com</span>
-                </div>
-            </div>
-            <a href="mailto:service.eflow@gmail.com" class="btn-primary" style="background: #38bdf8; color: #0f172a;">發送電子郵件諮詢</a>
-        </div>
-    </section>
-
-    <!-- 頁尾 -->
-    <footer>
-        <p>&copy; 2026 驣星軟體股份有限公司 (AttenzioneStar Software Co., Ltd.) All Rights Reserved.</p>
-    </footer>
+<footer>
+<div class="wrap"><p>&copy; 2026 驣星軟體股份有限公司 (AttenzioneStar Software Co., Ltd.) All Rights Reserved.</p></div>
+</footer>
 
 </body>
 </html>
