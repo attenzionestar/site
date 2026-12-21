@@ -20,7 +20,10 @@
     <meta property="og:image:alt" content="E-FLOW 文件管理與電子簽核解決方案｜驣星軟體股份有限公司">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="http://www.attenzionestar.com.tw/og-image.png">
-    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "驣星軟體股份有限公司", "alternateName": "AttenzioneStar Software Co., Ltd.", "email": "service.eflow@gmail.com", "telephone": "+886-7-222-7272", "address": {"@type": "PostalAddress", "addressLocality": "高雄市", "addressCountry": "TW"}, "url": "http://www.attenzionestar.com.tw/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "E-FLOW", "alternateName": "E-FLOW 文件管理與簽核系統", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "description": "E-FLOW 結合 DMS 文件管理與 BPM 電子簽核，支援 ISO 文管、事務機掃描歸檔，買斷制不限人數，提供免費隨機版試用。驣星軟體股份有限公司開發。", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "驣星軟體股份有限公司"}, "url": "http://www.attenzionestar.com.tw/", "image": "http://www.attenzionestar.com.tw/og-image.png"}]</script>
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "驣星軟體股份有限公司", "alternateName": "AttenzioneStar Software Co., Ltd.", "logo": "http://www.attenzionestar.com.tw/logo-v.png", "email": "service.eflow@gmail.com", "telephone": "+886-7-222-7272", "address": {"@type": "PostalAddress", "addressLocality": "高雄市", "addressCountry": "TW"}, "url": "http://www.attenzionestar.com.tw/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "E-FLOW", "alternateName": "E-FLOW 文件管理與簽核系統", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "description": "E-FLOW 結合 DMS 文件管理與 BPM 電子簽核，支援 ISO 文管、事務機掃描歸檔，買斷制不限人數，提供免費隨機版試用。驣星軟體股份有限公司開發。", "inLanguage": "zh-Hant", "author": {"@type": "Organization", "name": "驣星軟體股份有限公司"}, "url": "http://www.attenzionestar.com.tw/", "image": "http://www.attenzionestar.com.tw/og-image.png"}]</script>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
 :root{--ink:#1c212b;--navy:#0f172a;--red:#2579cc;--red-dark:#1b5fa3;--gray-bg:#f1f4f8;--line:#d6dde7;--muted:#5b6472;--wrap:1120px}
@@ -123,14 +126,46 @@ section{scroll-margin-top:72px}
 .contact .btn:hover{background:#e6e9ef}
 footer{background:#0a0f1d;color:#8792a6;padding:22px 0;font-size:.88rem}
 
+/* 色塊：漸層與半透明（覆寫） */
+.topbar{background:linear-gradient(90deg,#0f172a 0%,#15264a 55%,#1c3c6e 100%)}
+header{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.logo b{background:linear-gradient(135deg,#3a8fe0,#1b5fa3)}
+.btn,.nav .ask{background:linear-gradient(135deg,#3189de 0%,#1b5fa3 100%);box-shadow:0 2px 8px rgba(37,121,204,.25)}
+.btn:hover,.nav .ask:hover{background:linear-gradient(135deg,#2579cc 0%,#154c85 100%)}
+.contact .btn{background:rgba(255,255,255,.92);box-shadow:none}
+.contact .btn:hover{background:#fff}
+.hero{background:radial-gradient(55% 90% at 88% 15%,rgba(37,121,204,.20),transparent 70%),radial-gradient(45% 70% at 0% 100%,rgba(37,121,204,.10),transparent 70%),linear-gradient(180deg,#f7faff 0%,#e8eff8 100%)}
+.seal{background:rgba(37,121,204,.07);border-color:rgba(37,121,204,.8);color:rgba(27,95,163,.9)}
+.seal::before{border-color:rgba(37,121,204,.6)}
+.block.gray{background:linear-gradient(180deg,#f6f9fd 0%,#e9eff8 100%)}
+.sec-head{border-left:0;position:relative}
+.sec-head::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:5px;border-radius:3px;background:linear-gradient(180deg,#2f86d9,rgba(37,121,204,.15))}
+.cmp{background:rgba(255,255,255,.72);border-color:rgba(37,121,204,.18);box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.cmp .old{background:rgba(15,23,42,.035)}
+.cmp .new{background:linear-gradient(90deg,rgba(37,121,204,.12) 0%,rgba(37,121,204,.03) 75%,transparent 100%);box-shadow:inset 5px 0 0 rgba(37,121,204,.85)}
+.dl{background:linear-gradient(160deg,rgba(255,255,255,.95) 0%,rgba(232,240,251,.7) 100%);border:1px solid rgba(37,121,204,.18);box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.trial-box{background:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(228,239,252,.85) 100%);border-color:rgba(37,121,204,.18);box-shadow:inset 6px 0 0 rgba(37,121,204,.85),0 10px 30px rgba(15,23,42,.06)}
+.tech li::before,.dl li::before,.cmp .new li::before{background:linear-gradient(135deg,#3a8fe0,#1b5fa3);border-radius:2px}
+.contact{background:radial-gradient(50% 130% at 92% 0%,rgba(47,134,217,.32),transparent 65%),linear-gradient(135deg,#0f172a 0%,#14264a 100%)}
+footer{background:linear-gradient(90deg,#0a0f1d,#0e1830)}
+/* 公司 Logo */
+.logo{align-items:center;gap:14px}
+.logo-img{height:42px;width:auto;display:block}
+.contact .wrap{position:relative}
+.contact-logo{position:absolute;right:28px;top:0;width:130px;height:auto;opacity:.95}
+.foot{display:flex;align-items:center;gap:14px}
+.foot-logo{height:45px;width:auto;opacity:.85}
+@media(max-width:1100px){.contact-logo{position:static;display:block;width:96px;margin-bottom:22px}}
 @media(max-width:820px){
  body{font-size:16px}
  .nav ul li:not(:last-child){display:none}
  .topbar span{display:none}
  .topbar strong{font-size:1.2rem}
- .logo .full{display:none}
- .logo .short{display:inline}
- .logo small{font-size:1rem}
+ .nav{gap:10px}
+ .logo-img{height:28px}
+ .logo{gap:8px;flex-shrink:0}
+ .logo b{font-size:.95rem;white-space:nowrap;padding:0 6px}
+ .nav .ask{white-space:nowrap;padding:6px 12px;font-size:.95rem}
  .hero{padding:56px 0 64px}
  .hero-grid,.cmp,.feat,.tech,.dl-grid,.steps{grid-template-columns:1fr}
  .hero h1{font-size:1.65rem}
@@ -149,7 +184,7 @@ footer{background:#0a0f1d;color:#8792a6;padding:22px 0;font-size:.88rem}
 <div class="topbar"><div class="wrap"><strong>驣星軟體股份有限公司</strong><span>AttenzioneStar Software Co., Ltd.</span></div></div>
 <header>
 <div class="wrap nav">
-<a class="logo" href="#top"><b>E-FLOW</b><small><span class="full">驣星軟體股份有限公司</span><span class="short">驣星軟體</span></small></a>
+<a class="logo" href="#top" aria-label="驣星軟體 E-FLOW 回到頂端"><img class="logo-img" src="logo-h.png" alt="驣星軟體 ATTENZIONE STAR" width="148" height="42"><b>E-FLOW</b></a>
 <ul>
 <li><a href="#features">核心特色</a></li>
 <li><a href="#tech">資安與 AI</a></li>
@@ -305,6 +340,7 @@ footer{background:#0a0f1d;color:#8792a6;padding:22px 0;font-size:.88rem}
 
 <section class="contact" id="contact">
 <div class="wrap">
+<img class="contact-logo" src="logo-v-white.png" alt="驣星軟體 ATTENZIONE STAR" width="130" height="182">
 <h2>立即體驗高效的數位文件管理</h2>
 <p>歡迎與我們聯繫，由專人為您提供詳細的產品展示與報價規劃</p>
 <dl>
@@ -318,7 +354,7 @@ footer{background:#0a0f1d;color:#8792a6;padding:22px 0;font-size:.88rem}
 </section>
 
 <footer>
-<div class="wrap"><p>&copy; 2026 驣星軟體股份有限公司 (AttenzioneStar Software Co., Ltd.) All Rights Reserved.</p></div>
+<div class="wrap foot"><img class="foot-logo" src="logo-v-white.png" alt="驣星軟體" width="32" height="45"><p>&copy; 2026 驣星軟體股份有限公司 (AttenzioneStar Software Co., Ltd.) All Rights Reserved.</p></div>
 </footer>
 
 </body>
